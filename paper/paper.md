@@ -1,162 +1,83 @@
 ---
-title: 'DBCLS BioHackathon 2025 report: Template for the very long title'
-title_short: 'BioHackJP25: How we found breakfast'
+title: 'DBCLS BioHackathon 2025 report: AI question answering over Unified Life Science KGs'
+title_short: 'BioHackJP25: AI QA over Unified Life Science KGs'
 tags:
-  - Semantic web
-  - Ontologies
-  - Workflows
+  - Knowledge graphs
+  - AI
+  - Question answering
 authors:
-  - name: First Author
-    affiliation: 1
-  - name: Last Author
-    orcid: 0000-0000-0000-0000
+  - name: Vincent Emonet
     affiliation: 2
+  - name: Evan Bolton
+    affiliation: 1
+  - name: Jose Emilio Labra Gayo
+    affiliation: 6
+  - name: Mark Streer
+    affiliation: 4
+  - name: David Steinberg
+    affiliation: 3
+  - name: Andra Waagmeester
+    affiliation: 5
 affiliations:
-  - name: First Affiliation
+  - name: NCBI National Center for Biotechnology Information
     index: 1
-  - name: ELIXIR Europe
-    ror: 044rwnt51
+  - name: SIB Swiss Institute of Bioinformatics
     index: 2
-date: 15 September 2025
+  - name: CamberCloud
+    index: 3
+  - name: Elsevier
+    index: 4
+  - name: Maastricht University
+    index: 5
+  - name: WESO
+    index: 6
+date: 19 September 2025
 cito-bibliography: paper.bib
 event: BH25JP
 biohackathon_name: "DBCLS BioHackathon 2025"
 biohackathon_url:   "https://2025.biohackathon.org/"
 biohackathon_location: "Mie, Japan, 2025"
-group: YOUR-PROJECT-NAME-GOES-HERE
+group: rl-kg-agent
 # URL to project git repo --- should contain the actual paper.md:
 git_url: https://github.com/biohackathon-japan/bh25-bhxiv-template
 # This is the short authors description that is used at the
 # bottom of the generated paper (typically the first two authors):
-authors_short: First Author \emph{et al.}
+# authors_short: First Author \emph{et al.}
 ---
 
 # Introduction
 
-As part of the DBCLS BioHackathon 2025, we here report...
+The project explored approaches to improve question answering over diverse life science knowledge graphs, through SPARQL query generation from natural language.
 
-## Author information
+The initial project plan was broad, overlapping with other BioHackathon efforts. The main ideas were:
 
-Information about the authors is given in the [YAML](https://en.wikipedia.org/wiki/YAML) format at the top of this template.
-For authors you provide their names, their affiliations, and ideally their [ORCID](https://orcid.org/)
-identifier. For affiliations, the [Research Organization Registry](https://ror.org/) (ROR) identifier can be given.
-For example, this is the author information for this template:
-
-```yaml
-authors:
-  - name: First Author
-    affiliation: 1
-  - name: Last Author
-    orcid: 0000-0000-0000-0000
-    affiliation: 2
-affiliations:
-  - name: First Affiliation
-    index: 1
-  - name: ELIXIR Europe
-    ror: 044rwnt51
-    index: 2
-```
-
-# Formatting
-
-This document use Markdown and you can look at [this tutorial](https://www.markdowntutorial.com/).
-
-## Subsection level 2
-
-Please keep sections to a maximum of only two levels.
-
-## Tables
-
-Tables can be added in the following way, though alternatives are possible:
-
-```markdown
-Table: Note that table caption is automatically numbered and should be
-given before the table itself.
-
-| Header 1 | Header 2 |
-| -------- | -------- |
-| item 1 | item 2 |
-| item 3 | item 4 |
-```
-
-This gives:
-
-Table: Note that table caption is automatically numbered and should be
-given before the table itself.
-
-| Header 1 | Header 2 |
-| -------- | -------- |
-| item 1 | item 2 |
-| item 3 | item 4 |
-
-## Figures
-
-A figure is added with:
-
-```markdown
-![Caption for BioHackrXiv logo figure](./biohackrxiv.png)
-```
-
-This gives:
-
-![Caption for BioHackrXiv logo figure](./biohackrxiv.png)
-
-Figures can be scaled by adding the width or height to the Markdown like this:
-
-```markdown
-![Caption for BioHackrXiv logo figure](./biohackrxiv.png){ width=50px }
-```
-
-# Other main section on your manuscript level 1
-
-Lists can be added with:
-
-1. Item 1
-2. Item 2
-
-# Citation Typing Ontology annotation
-
-You can use [CiTO](http://purl.org/spar/cito/2018-02-12) annotations, as explained in [this BioHackathon Europe 2021 write up](https://raw.githubusercontent.com/biohackrxiv/bhxiv-metadata/main/doc/elixir_biohackathon2021/paper.md) and [this CiTO Pilot](https://www.biomedcentral.com/collections/cito).
-Using this template, you can cite an article and indicate _why_ you cite that article, for instance DisGeNET-RDF [@citesAsAuthority:Queralt2016].
-
-The syntax in Markdown is as follows: a single intention annotation looks like
-`[@usesMethodIn:Krewinkel2017]`; two or more intentions are separated
-with colons, like `[@extends:discusses:Nielsen2017Scholia]`. When you cite two
-different articles, you use this syntax: `[@citesAsDataSource:Ammar2022ETL; @citesAsDataSource:Arend2022BioHackEU22]`.
-
-Possible CiTO typing annotation include:
-
-* citesAsDataSource: when you point the reader to a source of data which may explain a claim
-* usesDataFrom: when you reuse somehow (and elaborate on) the data in the cited entity
-* usesMethodIn
-* citesAsAuthority
-* citesAsEvidence
-* citesAsPotentialSolution
-* citesAsRecommendedReading
-* citesAsRelated
-* citesAsSourceDocument
-* citesForInformation
-* confirms
-* documents
-* providesDataFor
-* obtainsSupportFrom
-* discusses
-* extends
-* agreesWith
-* disagreesWith
-* updates
-* citation: generic citation
-
+- Improving **access to endpoints metadata**: schemas and examples (DBCLS, PubChem, SIB), ideally reusing existing available information.
+- Exploring the use of **Reinforcement Learning** (RL) for tool calling agents, which are popular for SPARQL query generation and navigation over unified knowledge graphs. Especially regarding the rapid adoption of the Model Context Protocol (MCP) tools for complex task resolution.
 
 # Results
+
+Although the scope was broad, we achieved progress along several directions, and collaborated with other groups at the BioHackathon:
+
+- Discussion on **Reinforcement Learning** (RL) for query agents: explored how RL could be used for tool-calling agents that generate SPARQL queries. Experiments toward this goal have been initiated during the hackathon:
+  - [rl-kg-agent](https://github.com/david4096/rl-kg-agent), a reinforcement learning model that learns when it needs to retrieve more context, answer the question, ask clarifying questions.
+  - [mcp-rl-agent](https://github.com/david4096/mcp-rl-agent) an agent that will discover the MCP tool at runtime and learn which one to use through an action loop and a reward 
+
+- **PubChem RDF** metadata improvements: collaborated with PubChem to improve their endpoint description, improving the endpoint schema quality, and curated SPARQL query examples. A GitHub repository for publishing SPARQL examples in a structured manner has been created: [pubchem-sparql-examples](https://github.com/need47/pubchem-sparql-examples)
+- Worked with the **SPARQL examples group** to streamline contributions via GitHub issues, making it easier for community members to submit new query examples.  An automated validation process was also put in place, reducing the effort for maintainers and ensuring consistent quality of contributions.
+- Interfacing with **RDF shapes project**: Iterated with the MCP server for RDF shapes group, aligning on how DBCLS rdf-config could be converted into a common schema within the [Rudof](https://github.com/rudof-project/rudof) library.
 
 
 # Discussion
 
-...
+This BioHackathon project was intentionally exploratory and intersected with several related efforts. The key takeaways are:
 
-## Acknowledgements
+- **LLM + RL for SPARQL agents** is a promising direction but requires substantial design around action spaces, reward signals, and training data. BioHackathon discussions clarified possible pathways for prototyping. Such approach could be a good solution to reduce cost of tool calling, and reduce hallucinations.
+- **Publishing structured SPARQL examples and VoID descriptions** significantly improves the usability of endpoints, both for humans and machines. This shared convention (SIB, DBCLS, PubChem) provides a foundation for training LLMs and benchmarking query generation systems.
+- **Community workflows** (e.g., GitHub issue templates for query examples) lower barriers for contributions and ensure high quality metadata across endpoints.
+- **Interoperability tools** such as Rudof help bridge endpoint-specific configurations (DBCLS rdf-config) with standardized schemas (VoID), enabling unified access and query translation.
 
-...
+Overall, the project strengthened collaborations across groups and clarified next steps toward building an interoperable AI-driven question answering system over federated biomedical knowledge graphs.  
 
-## References
+In particular, this work initiated a concrete collaboration with the **PubChem RDF team**, laying the groundwork for breaking down barriers in normalizing knowledge graphs and making RDF querying more accessible to researchers through LLMs, reinforcement learning, and related approaches.  
+
+The project also fostered a **multi-way collaboration between DBCLS, NCBI, WESO, and SIB**, aligning efforts on schema harmonization and contributing to making data more FAIR by leveraging AI agents. This cross-institute synergy is a key outcome of the BioHackathon and provides a strong foundation for future joint developments.
